@@ -1,0 +1,2908 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>early's — Coffee & Sandwiches</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "earlys-green": "#1F3A32",
+              "earlys-green-dark": "#162922",
+              "earlys-cream": "#D8D3B8",
+              "earlys-tan": "#D4A574",
+              "earlys-gold": "#C9A875",
+              "earlys-light": "#F5EDD8",
+            },
+            fontFamily: {
+              serif: ["Cormorant Garamond", "serif"],
+              sans: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #1f3a32;
+        overflow-x: hidden;
+      }
+
+      /* Logo floating animation */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-15px) rotate(2deg);
+        }
+      }
+
+      /* Logo entrance */
+      @keyframes logoEntrance {
+        0% {
+          opacity: 0;
+          transform: scale(0.3) rotate(-180deg);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) rotate(0deg);
+        }
+      }
+
+      /* Pulse ring around logo */
+      @keyframes pulseRing {
+        0% {
+          transform: scale(1);
+          opacity: 0.6;
+        }
+        100% {
+          transform: scale(1.4);
+          opacity: 0;
+        }
+      }
+
+      /* Rotating dashed border */
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Fade in up for text */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Steam animation */
+      @keyframes steam {
+        0% {
+          opacity: 0;
+          transform: translateY(0) translateX(0) scale(1);
+        }
+        50% {
+          opacity: 0.6;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-80px) translateX(20px) scale(1.5);
+        }
+      }
+
+      .logo-float {
+        animation:
+          logoEntrance 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+          float 6s ease-in-out infinite 1.5s;
+      }
+
+      .pulse-ring {
+        animation: pulseRing 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      }
+
+      .rotate-border {
+        animation: rotate 30s linear infinite;
+      }
+
+      .rotate-border-reverse {
+        animation: rotate 40s linear infinite reverse;
+      }
+
+      .fade-up-1 {
+        animation: fadeInUp 1s ease-out 0.3s both;
+      }
+      .fade-up-2 {
+        animation: fadeInUp 1s ease-out 0.6s both;
+      }
+      .fade-up-3 {
+        animation: fadeInUp 1s ease-out 0.9s both;
+      }
+      .fade-up-4 {
+        animation: fadeInUp 1s ease-out 1.2s both;
+      }
+
+      .steam {
+        animation: steam 3s ease-in-out infinite;
+      }
+      .steam-2 {
+        animation-delay: 1s;
+      }
+      .steam-3 {
+        animation-delay: 2s;
+      }
+
+      /* Nav link hover */
+      .nav-link {
+        position: relative;
+        transition: color 0.3s;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 50%;
+        width: 0;
+        height: 1px;
+        background: #d4a574;
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      .nav-link:hover {
+        color: #d4a574;
+      }
+
+      /* Decorative dots */
+      .dot {
+        width: 4px;
+        height: 4px;
+        background: #d4a574;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      /* Background subtle pattern */
+      .hero-bg {
+        background: radial-gradient(
+          ellipse at center,
+          #2a4a40 0%,
+          #1f3a32 50%,
+          #162922 100%
+        );
+      }
+
+      /* Button hover */
+      .btn-primary {
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.6s;
+      }
+      .btn-primary:hover::before {
+        left: 100%;
+      }
+      .btn-primary:hover {
+        background: #d4a574;
+        color: #1f3a32;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(212, 165, 116, 0.3);
+      }
+
+      /* Scroll indicator */
+      @keyframes scrollDown {
+        0% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(10px);
+          opacity: 0;
+        }
+      }
+      .scroll-arrow {
+        animation: scrollDown 1.5s ease-in-out infinite;
+      }
+
+      /* Reveal animations on scroll */
+      .reveal,
+      .reveal-left,
+      .reveal-right {
+        opacity: 0;
+        transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+      }
+
+      .reveal {
+        transform: translateY(40px);
+      }
+      .reveal-left {
+        transform: translateX(-60px);
+      }
+      .reveal-right {
+        transform: translateX(60px);
+      }
+
+      .reveal.active,
+      .reveal-left.active,
+      .reveal-right.active {
+        opacity: 1;
+        transform: translate(0, 0);
+      }
+
+      /* Badge rotation animation */
+      @keyframes badgeRotate {
+        0%,
+        100% {
+          transform: rotate(-5deg);
+        }
+        50% {
+          transform: rotate(5deg);
+        }
+      }
+      .badge-rotate {
+        animation: badgeRotate 4s ease-in-out infinite;
+      }
+
+      /* Menu tab active state */
+      .menu-tab.active {
+        background-color: rgba(212, 165, 116, 0.1);
+      }
+
+      /* Menu card hover effect */
+      .menu-card {
+        transition: transform 0.4s ease;
+      }
+      .menu-card:hover {
+        transform: translateY(-8px);
+      }
+      /* Marquee infinite scroll */
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .marquee {
+        animation: marquee 25s linear infinite;
+        width: max-content;
+      }
+
+      .marquee:hover {
+        animation-play-state: paused;
+      }
+
+      /* Testimonial card hover lift */
+      .testimonial-card {
+        transition:
+          transform 0.4s ease,
+          border-color 0.4s ease;
+      }
+      .testimonial-card:hover {
+        transform: translateY(-6px);
+      }
+    </style>
+  </head>
+  <body class="font-sans text-earlys-light">
+    <!-- ============ TOP BAR ============ -->
+    <div class="hidden md:block border-b border-earlys-cream/10">
+      <div
+        class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between text-xs tracking-wider text-earlys-cream/70"
+      >
+        <div class="flex items-center gap-6">
+          <span>DE / EN</span>
+          <span class="dot"></span>
+          <span>Mon – Sun: 12:00 – 17:00</span>
+          <span class="dot"></span>
+          <span
+            >Follow Us:
+            <a href="#" class="ml-2 hover:text-earlys-tan transition">IG</a>
+            <a href="#" class="ml-2 hover:text-earlys-tan transition">FB</a>
+          </span>
+        </div>
+        <div class="flex items-center gap-6">
+          <span>📍 Nieder-Ramstädter Str. 5A, Darmstadt</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ NAVBAR ============ -->
+    <nav class="relative z-50">
+      <div
+        class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between"
+      >
+        <!-- Left Nav -->
+        <ul
+          class="hidden lg:flex items-center gap-10 text-sm tracking-widest uppercase text-earlys-cream/90 flex-1"
+        >
+          <li><a href="#" class="nav-link">Home</a></li>
+          <li><a href="#" class="nav-link">Menu</a></li>
+          <li><a href="#" class="nav-link">About</a></li>
+        </ul>
+
+        <!-- Center Brand Name (small text logo) -->
+        <div class="flex-1 text-center">
+          <a href="#" class="inline-block">
+            <span
+              class="font-serif text-2xl tracking-widest text-earlys-light italic"
+              >early's</span
+            >
+          </a>
+        </div>
+
+        <!-- Right Nav + CTA -->
+        <div class="hidden lg:flex items-center gap-10 flex-1 justify-end">
+          <ul
+            class="flex items-center gap-10 text-sm tracking-widest uppercase text-earlys-cream/90"
+          >
+            <li><a href="#" class="nav-link">Events</a></li>
+            <li><a href="#" class="nav-link">Contact</a></li>
+          </ul>
+          <a
+            href="#"
+            class="btn-primary border border-earlys-tan text-earlys-tan px-6 py-2.5 text-xs tracking-widest uppercase rounded-full"
+          >
+            + Visit Us
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button class="lg:hidden text-earlys-cream">
+          <svg
+            class="w-7 h-7"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+      <!-- Divider line -->
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="border-t border-earlys-cream/10"></div>
+      </div>
+    </nav>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section
+      class="hero-bg relative min-h-[85vh] flex items-center justify-center overflow-hidden px-6 py-20"
+    >
+      <!-- Decorative corner ornaments -->
+      <div
+        class="absolute top-10 left-10 w-20 h-20 border-l border-t border-earlys-tan/30"
+      ></div>
+      <div
+        class="absolute top-10 right-10 w-20 h-20 border-r border-t border-earlys-tan/30"
+      ></div>
+      <div
+        class="absolute bottom-10 left-10 w-20 h-20 border-l border-b border-earlys-tan/30"
+      ></div>
+      <div
+        class="absolute bottom-10 right-10 w-20 h-20 border-r border-b border-earlys-tan/30"
+      ></div>
+
+      <!-- Floating tag - top left -->
+      <div class="hidden md:block absolute top-1/4 left-12 fade-up-2">
+        <div
+          class="flex items-center gap-3 text-earlys-cream/60 text-xs tracking-[0.3em] uppercase"
+        >
+          <span class="w-12 h-px bg-earlys-tan"></span>
+          <span>Coffee</span>
+        </div>
+        <div
+          class="flex items-center gap-3 text-earlys-cream/60 text-xs tracking-[0.3em] uppercase mt-3"
+        >
+          <span class="w-12 h-px bg-earlys-tan"></span>
+          <span>Matcha</span>
+        </div>
+      </div>
+
+      <!-- Floating tag - top right -->
+      <div
+        class="hidden md:block absolute top-1/4 right-12 fade-up-3 text-right"
+      >
+        <div
+          class="flex items-center justify-end gap-3 text-earlys-cream/60 text-xs tracking-[0.3em] uppercase"
+        >
+          <span>Bagels</span>
+          <span class="w-12 h-px bg-earlys-tan"></span>
+        </div>
+        <div
+          class="flex items-center justify-end gap-3 text-earlys-cream/60 text-xs tracking-[0.3em] uppercase mt-3"
+        >
+          <span>Sandwiches</span>
+          <span class="w-12 h-px bg-earlys-tan"></span>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div
+        class="relative z-10 flex flex-col items-center text-center max-w-3xl"
+      >
+        <!-- Top label -->
+        <div
+          class="fade-up-1 flex items-center gap-4 mb-8 text-earlys-tan text-xs tracking-[0.4em] uppercase"
+        >
+          <span class="w-8 h-px bg-earlys-tan"></span>
+          <span>Grand Opening</span>
+          <span class="w-8 h-px bg-earlys-tan"></span>
+        </div>
+
+        <!-- ============ CIRCULAR LOGO (CENTER) ============ -->
+        <div class="relative flex items-center justify-center mb-10">
+          <!-- Outer rotating dashed circle -->
+          <div
+            class="absolute w-[340px] h-[340px] md:w-[400px] md:h-[400px] rounded-full border border-dashed border-earlys-tan/30 rotate-border"
+          ></div>
+
+          <!-- Inner rotating circle (reverse) -->
+          <div
+            class="absolute w-[290px] h-[290px] md:w-[340px] md:h-[340px] rounded-full border border-earlys-cream/10 rotate-border-reverse"
+          ></div>
+
+          <!-- Pulse rings -->
+          <div
+            class="absolute w-[260px] h-[260px] md:w-[300px] md:h-[300px] rounded-full border-2 border-earlys-tan/40 pulse-ring"
+          ></div>
+
+          <!-- Logo Circle Container -->
+          <div
+            class="logo-float relative w-[240px] h-[240px] md:w-[280px] md:h-[280px] rounded-full bg-earlys-cream shadow-2xl flex items-center justify-center overflow-hidden"
+          >
+            <!-- 👇 YAHAN APNI LOGO IMAGE DALEIN (images/logo.png) -->
+            <img
+              src="images/logo.png"
+              alt="early's Logo"
+              class="w-[85%] h-[85%] object-contain"
+            />
+          </div>
+
+          <!-- Steam effects -->
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-4">
+            <div
+              class="steam w-2 h-8 bg-earlys-cream/30 rounded-full blur-sm"
+            ></div>
+          </div>
+          <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-4 ml-4"
+          >
+            <div
+              class="steam steam-2 w-2 h-8 bg-earlys-cream/30 rounded-full blur-sm"
+            ></div>
+          </div>
+          <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-4 -ml-4"
+          >
+            <div
+              class="steam steam-3 w-2 h-8 bg-earlys-cream/30 rounded-full blur-sm"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Tagline -->
+        <h1
+          class="fade-up-2 font-serif text-4xl md:text-6xl text-earlys-light mb-6 leading-tight"
+        >
+          Coffee &amp; Sandwiches<br />
+          <span class="italic text-earlys-tan">crafted with love</span>
+        </h1>
+
+        <!-- Description -->
+        <p
+          class="fade-up-3 text-earlys-cream/70 text-base md:text-lg max-w-xl mb-10 leading-relaxed"
+        >
+          Truly cozy and appetizing café for those special moments in life. Join
+          us for the grand opening — Saturday, 12:00 – 17:00.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="fade-up-4 flex flex-col sm:flex-row items-center gap-5">
+          <a
+            href="#"
+            class="btn-primary border border-earlys-tan text-earlys-tan px-8 py-3.5 text-xs tracking-[0.3em] uppercase rounded-full"
+          >
+            Explore Menu
+          </a>
+          <a
+            href="#"
+            class="text-earlys-cream/80 hover:text-earlys-tan text-xs tracking-[0.3em] uppercase transition flex items-center gap-3"
+          >
+            <span class="w-8 h-px bg-earlys-cream/50"></span>
+            Find Us
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-earlys-cream/50"
+      >
+        <span class="text-[10px] tracking-[0.3em] uppercase">Scroll</span>
+        <svg
+          class="w-4 h-4 scroll-arrow"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            d="M19 14l-7 7m0 0l-7-7m7 7V3"
+          />
+        </svg>
+      </div>
+    </section>
+    <!-- ============ ABOUT / WELCOME SECTION ============ -->
+    <section
+      class="relative py-24 md:py-32 px-6 overflow-hidden bg-earlys-green"
+    >
+      <!-- Decorative side text (vertical) -->
+      <div
+        class="hidden lg:block absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 origin-center"
+      >
+        <span class="text-earlys-cream/20 text-xs tracking-[0.5em] uppercase"
+          >est. 2024 — Darmstadt</span
+        >
+      </div>
+
+      <!-- Decorative dots pattern - top right -->
+      <div
+        class="hidden md:grid absolute top-20 right-20 grid-cols-3 gap-2 opacity-30"
+      >
+        <span class="w-1 h-1 bg-earlys-tan rounded-full"></span>
+        <span class="w-1 h-1 bg-earlys-tan rounded-full"></span>
+        <span class="w-1 h-1 bg-earlys-tan rounded-full"></span>
+        <span class="w-1 h-1 bg-earlys-tan rounded-full"></span>
+        <span class="w-1 h-1 bg-earlys-tan rounded-full"></span>
+        <span class="w-1 h-1 bg-earlys-tan rounded-full"></span>
+        <span class="w-1 h-1 bg-earlys-tan rounded-full"></span>
+        <span class="w-1 h-1 bg-earlys-tan rounded-full"></span>
+        <span class="w-1 h-1 bg-earlys-tan rounded-full"></span>
+      </div>
+
+      <div class="max-w-7xl mx-auto">
+        <!-- Section Top Label -->
+        <div class="flex flex-col items-center mb-16 reveal">
+          <!-- Small ornament icon -->
+          <div class="mb-4">
+            <svg
+              class="w-10 h-10 text-earlys-tan"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1"
+                d="M12 2C8 6 8 10 12 14C16 10 16 6 12 2Z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1"
+                d="M12 14V22"
+              />
+              <circle cx="8" cy="18" r="1.5" stroke-width="1" />
+              <circle cx="16" cy="18" r="1.5" stroke-width="1" />
+            </svg>
+          </div>
+          <div
+            class="flex items-center gap-4 text-earlys-tan text-xs tracking-[0.4em] uppercase"
+          >
+            <span class="w-8 h-px bg-earlys-tan"></span>
+            <span>Welcome to early's</span>
+            <span class="w-8 h-px bg-earlys-tan"></span>
+          </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+          <!-- LEFT - Image Block -->
+          <div class="relative reveal-left">
+            <!-- Main image -->
+            <div class="relative overflow-hidden rounded-sm group">
+              <!-- 👇 Cafe interior image yahan -->
+              <img
+                src="images/cafe-interior1.jpg"
+                alt="early's Cafe"
+                class="w-full h-[500px] md:h-[600px] object-cover transition-transform duration-700 group-hover:scale-105"
+                onerror="
+                  this.style.background = '#2A4A40';
+                  this.style.display = 'flex';
+                "
+              />
+
+              <!-- Overlay frame -->
+              <div
+                class="absolute inset-4 border border-earlys-cream/20 pointer-events-none"
+              ></div>
+            </div>
+
+            <!-- Floating badge - bottom right -->
+            <div
+              class="absolute -bottom-8 -right-4 md:-right-8 w-36 h-36 rounded-full bg-earlys-green-dark border border-earlys-tan/40 flex items-center justify-center badge-rotate"
+            >
+              <div class="text-center">
+                <div class="text-earlys-tan font-serif text-4xl italic">5★</div>
+                <div
+                  class="text-earlys-cream/60 text-[10px] tracking-[0.3em] uppercase mt-1"
+                >
+                  Cozy<br />Vibes
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating image - top left -->
+            <div
+              class="absolute -top-6 -left-6 hidden md:block w-32 h-40 overflow-hidden rounded-sm border-4 border-earlys-green shadow-2xl"
+            >
+              <img
+                src="images/coffee.png"
+                alt="Coffee"
+                class="w-full h-full object-cover"
+                onerror="this.style.background = '#D4A574'"
+              />
+            </div>
+          </div>
+
+          <!-- RIGHT - Text Content -->
+          <div class="reveal-right">
+            <!-- Small caption -->
+            <p class="text-earlys-tan text-xs tracking-[0.4em] uppercase mb-6">
+              — Our Story
+            </p>
+
+            <!-- Heading -->
+            <h2
+              class="font-serif text-4xl md:text-5xl lg:text-6xl text-earlys-light leading-tight mb-8"
+            >
+              A cozy corner where
+              <span class="italic text-earlys-tan">mornings</span>
+              come alive
+            </h2>
+
+            <!-- Description -->
+            <p
+              class="text-earlys-cream/70 text-base md:text-lg leading-relaxed mb-6"
+            >
+              Welcome to
+              <span class="text-earlys-tan font-medium">early's</span>, your new
+              favorite spot in Darmstadt. We craft every cup of coffee, every
+              bagel, and every sandwich with passion and care — using only the
+              finest ingredients sourced locally.
+            </p>
+
+            <p class="text-earlys-cream/60 text-base leading-relaxed mb-10">
+              Whether you're starting your day, meeting friends, or just need a
+              quiet moment with a great matcha — early's is here to make it
+              special.
+            </p>
+
+            <!-- Feature List -->
+            <div class="grid grid-cols-2 gap-6 mb-10">
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-10 h-10 rounded-full border border-earlys-tan/40 flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-earlys-tan text-lg">☕</span>
+                </div>
+                <div>
+                  <h4 class="text-earlys-light font-serif text-lg mb-1">
+                    Specialty Coffee
+                  </h4>
+                  <p class="text-earlys-cream/50 text-sm">
+                    Freshly roasted beans
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-10 h-10 rounded-full border border-earlys-tan/40 flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-earlys-tan text-lg">🍵</span>
+                </div>
+                <div>
+                  <h4 class="text-earlys-light font-serif text-lg mb-1">
+                    Premium Matcha
+                  </h4>
+                  <p class="text-earlys-cream/50 text-sm">Ceremonial grade</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-10 h-10 rounded-full border border-earlys-tan/40 flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-earlys-tan text-lg">🥯</span>
+                </div>
+                <div>
+                  <h4 class="text-earlys-light font-serif text-lg mb-1">
+                    Fresh Bagels
+                  </h4>
+                  <p class="text-earlys-cream/50 text-sm">Baked daily</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-10 h-10 rounded-full border border-earlys-tan/40 flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-earlys-tan text-lg">🥪</span>
+                </div>
+                <div>
+                  <h4 class="text-earlys-light font-serif text-lg mb-1">
+                    Artisan Sandwiches
+                  </h4>
+                  <p class="text-earlys-cream/50 text-sm">Made with love</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Signature & CTA -->
+            <div
+              class="flex items-center justify-between flex-wrap gap-6 pt-8 border-t border-earlys-cream/10"
+            >
+              <div>
+                <p class="font-serif italic text-2xl text-earlys-tan">
+                  — early's team
+                </p>
+                <p
+                  class="text-earlys-cream/40 text-xs tracking-[0.3em] uppercase mt-1"
+                >
+                  Founders
+                </p>
+              </div>
+              <a
+                href="#"
+                class="btn-primary border border-earlys-tan text-earlys-tan px-8 py-3.5 text-xs tracking-[0.3em] uppercase rounded-full"
+              >
+                Discover More
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENU SHOWCASE SECTION ============ -->
+    <section
+      class="relative py-24 md:py-32 px-6 overflow-hidden bg-earlys-green-dark"
+    >
+      <!-- Decorative background text (huge faded) -->
+      <div
+        class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden"
+      >
+        <h1
+          class="font-serif text-[180px] md:text-[280px] text-earlys-cream/[0.03] italic whitespace-nowrap"
+        >
+          menu
+        </h1>
+      </div>
+
+      <!-- Top decorative line with dots -->
+      <div
+        class="hidden md:flex absolute top-16 left-1/2 -translate-x-1/2 items-center gap-2"
+      >
+        <span class="w-1 h-1 bg-earlys-tan/40 rounded-full"></span>
+        <span class="w-32 h-px bg-earlys-tan/30"></span>
+        <span class="w-1 h-1 bg-earlys-tan/40 rounded-full"></span>
+      </div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <!-- Section Header -->
+        <div class="flex flex-col items-center text-center mb-20 reveal">
+          <!-- Small ornament -->
+          <div class="mb-6">
+            <svg
+              class="w-12 h-12 text-earlys-tan"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1"
+                d="M12 3v18M3 12h18"
+              />
+              <circle cx="12" cy="12" r="3" stroke-width="1" />
+            </svg>
+          </div>
+
+          <p class="text-earlys-tan text-xs tracking-[0.4em] uppercase mb-6">
+            — Our Specialties
+          </p>
+
+          <h2
+            class="font-serif text-4xl md:text-6xl text-earlys-light leading-tight mb-6"
+          >
+            Crafted to
+            <span class="italic text-earlys-tan">perfection</span>,<br />
+            served with love
+          </h2>
+
+          <p class="text-earlys-cream/60 text-base md:text-lg max-w-2xl">
+            Every item on our menu tells a story of passion, quality
+            ingredients, and the perfect blend of flavors.
+          </p>
+        </div>
+
+        <!-- Category Tabs -->
+        <div
+          class="flex flex-wrap items-center justify-center gap-3 md:gap-6 mb-16 reveal"
+        >
+          <button
+            class="menu-tab active px-6 py-3 text-xs tracking-[0.3em] uppercase rounded-full border border-earlys-tan text-earlys-tan transition-all"
+          >
+            All
+          </button>
+          <button
+            class="menu-tab px-6 py-3 text-xs tracking-[0.3em] uppercase rounded-full border border-earlys-cream/20 text-earlys-cream/60 hover:border-earlys-tan hover:text-earlys-tan transition-all"
+          >
+            Coffee
+          </button>
+          <button
+            class="menu-tab px-6 py-3 text-xs tracking-[0.3em] uppercase rounded-full border border-earlys-cream/20 text-earlys-cream/60 hover:border-earlys-tan hover:text-earlys-tan transition-all"
+          >
+            Matcha
+          </button>
+          <button
+            class="menu-tab px-6 py-3 text-xs tracking-[0.3em] uppercase rounded-full border border-earlys-cream/20 text-earlys-cream/60 hover:border-earlys-tan hover:text-earlys-tan transition-all"
+          >
+            Bagels
+          </button>
+          <button
+            class="menu-tab px-6 py-3 text-xs tracking-[0.3em] uppercase rounded-full border border-earlys-cream/20 text-earlys-cream/60 hover:border-earlys-tan hover:text-earlys-tan transition-all"
+          >
+            Sandwiches
+          </button>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+          <!-- ITEM 1 - Cappuccino -->
+          <div class="menu-card group reveal">
+            <div class="relative overflow-hidden rounded-sm mb-6">
+              <img
+                src="images/menu-1.jpg"
+                alt="Cappuccino"
+                class="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110"
+                onerror="this.style.background = '#2A4A40'"
+              />
+
+              <!-- Overlay -->
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-earlys-green-dark via-transparent to-transparent opacity-60"
+              ></div>
+
+              <!-- Badge -->
+              <div
+                class="absolute top-4 left-4 px-3 py-1 bg-earlys-tan/90 text-earlys-green text-[10px] tracking-[0.2em] uppercase rounded-full font-medium"
+              >
+                Bestseller
+              </div>
+
+              <!-- Price tag -->
+              <div
+                class="absolute bottom-4 right-4 w-16 h-16 rounded-full bg-earlys-cream flex items-center justify-center shadow-lg"
+              >
+                <span class="font-serif text-earlys-green text-xl">€4.5</span>
+              </div>
+            </div>
+
+            <div class="px-2">
+              <div
+                class="flex items-center gap-3 text-earlys-tan text-[10px] tracking-[0.3em] uppercase mb-3"
+              >
+                <span class="w-6 h-px bg-earlys-tan"></span>
+                <span>Coffee</span>
+              </div>
+              <h3
+                class="font-serif text-2xl text-earlys-light mb-2 group-hover:text-earlys-tan transition-colors"
+              >
+                Classic Cappuccino
+              </h3>
+              <p class="text-earlys-cream/50 text-sm leading-relaxed">
+                Espresso topped with velvety steamed milk and a delicate foam
+                layer.
+              </p>
+            </div>
+          </div>
+
+          <!-- ITEM 2 - Matcha Latte -->
+          <div class="menu-card group reveal">
+            <div class="relative overflow-hidden rounded-sm mb-6">
+              <img
+                src="images/menu-2.jpg"
+                alt="Matcha Latte"
+                class="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110"
+                onerror="this.style.background = '#2A4A40'"
+              />
+
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-earlys-green-dark via-transparent to-transparent opacity-60"
+              ></div>
+
+              <div
+                class="absolute top-4 left-4 px-3 py-1 bg-earlys-cream/90 text-earlys-green text-[10px] tracking-[0.2em] uppercase rounded-full font-medium"
+              >
+                New
+              </div>
+
+              <div
+                class="absolute bottom-4 right-4 w-16 h-16 rounded-full bg-earlys-cream flex items-center justify-center shadow-lg"
+              >
+                <span class="font-serif text-earlys-green text-xl">€5.0</span>
+              </div>
+            </div>
+
+            <div class="px-2">
+              <div
+                class="flex items-center gap-3 text-earlys-tan text-[10px] tracking-[0.3em] uppercase mb-3"
+              >
+                <span class="w-6 h-px bg-earlys-tan"></span>
+                <span>Matcha</span>
+              </div>
+              <h3
+                class="font-serif text-2xl text-earlys-light mb-2 group-hover:text-earlys-tan transition-colors"
+              >
+                Ceremonial Matcha Latte
+              </h3>
+              <p class="text-earlys-cream/50 text-sm leading-relaxed">
+                Premium ceremonial-grade matcha whisked with creamy oat milk.
+              </p>
+            </div>
+          </div>
+
+          <!-- ITEM 3 - Avocado Bagel -->
+          <div class="menu-card group reveal">
+            <div class="relative overflow-hidden rounded-sm mb-6">
+              <img
+                src="images/menu-3.jpg"
+                alt="Avocado Bagel"
+                class="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110"
+                onerror="this.style.background = '#2A4A40'"
+              />
+
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-earlys-green-dark via-transparent to-transparent opacity-60"
+              ></div>
+
+              <div
+                class="absolute bottom-4 right-4 w-16 h-16 rounded-full bg-earlys-cream flex items-center justify-center shadow-lg"
+              >
+                <span class="font-serif text-earlys-green text-xl">€7.5</span>
+              </div>
+            </div>
+
+            <div class="px-2">
+              <div
+                class="flex items-center gap-3 text-earlys-tan text-[10px] tracking-[0.3em] uppercase mb-3"
+              >
+                <span class="w-6 h-px bg-earlys-tan"></span>
+                <span>Bagels</span>
+              </div>
+              <h3
+                class="font-serif text-2xl text-earlys-light mb-2 group-hover:text-earlys-tan transition-colors"
+              >
+                Avocado Smash Bagel
+              </h3>
+              <p class="text-earlys-cream/50 text-sm leading-relaxed">
+                Toasted bagel topped with fresh avocado, chili flakes, and sea
+                salt.
+              </p>
+            </div>
+          </div>
+
+          <!-- ITEM 4 - Club Sandwich -->
+          <div class="menu-card group reveal">
+            <div class="relative overflow-hidden rounded-sm mb-6">
+              <img
+                src="images/menu-4.jpg"
+                alt="Club Sandwich"
+                class="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110"
+                onerror="this.style.background = '#2A4A40'"
+              />
+
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-earlys-green-dark via-transparent to-transparent opacity-60"
+              ></div>
+
+              <div
+                class="absolute top-4 left-4 px-3 py-1 bg-earlys-tan/90 text-earlys-green text-[10px] tracking-[0.2em] uppercase rounded-full font-medium"
+              >
+                Popular
+              </div>
+
+              <div
+                class="absolute bottom-4 right-4 w-16 h-16 rounded-full bg-earlys-cream flex items-center justify-center shadow-lg"
+              >
+                <span class="font-serif text-earlys-green text-xl">€9.0</span>
+              </div>
+            </div>
+
+            <div class="px-2">
+              <div
+                class="flex items-center gap-3 text-earlys-tan text-[10px] tracking-[0.3em] uppercase mb-3"
+              >
+                <span class="w-6 h-px bg-earlys-tan"></span>
+                <span>Sandwiches</span>
+              </div>
+              <h3
+                class="font-serif text-2xl text-earlys-light mb-2 group-hover:text-earlys-tan transition-colors"
+              >
+                early's Club Sandwich
+              </h3>
+              <p class="text-earlys-cream/50 text-sm leading-relaxed">
+                Triple-layered with grilled chicken, bacon, lettuce, and tomato.
+              </p>
+            </div>
+          </div>
+
+          <!-- ITEM 5 - Iced Latte -->
+          <div class="menu-card group reveal">
+            <div class="relative overflow-hidden rounded-sm mb-6">
+              <img
+                src="images/menu-5.jpg"
+                alt="Iced Latte"
+                class="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110"
+                onerror="this.style.background = '#2A4A40'"
+              />
+
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-earlys-green-dark via-transparent to-transparent opacity-60"
+              ></div>
+
+              <div
+                class="absolute bottom-4 right-4 w-16 h-16 rounded-full bg-earlys-cream flex items-center justify-center shadow-lg"
+              >
+                <span class="font-serif text-earlys-green text-xl">€4.8</span>
+              </div>
+            </div>
+
+            <div class="px-2">
+              <div
+                class="flex items-center gap-3 text-earlys-tan text-[10px] tracking-[0.3em] uppercase mb-3"
+              >
+                <span class="w-6 h-px bg-earlys-tan"></span>
+                <span>Coffee</span>
+              </div>
+              <h3
+                class="font-serif text-2xl text-earlys-light mb-2 group-hover:text-earlys-tan transition-colors"
+              >
+                Iced Vanilla Latte
+              </h3>
+              <p class="text-earlys-cream/50 text-sm leading-relaxed">
+                Smooth espresso with vanilla syrup over ice and cold milk.
+              </p>
+            </div>
+          </div>
+
+          <!-- ITEM 6 - Salmon Bagel -->
+          <div class="menu-card group reveal">
+            <div class="relative overflow-hidden rounded-sm mb-6">
+              <img
+                src="images/menu-6.jpg"
+                alt="Salmon Bagel"
+                class="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110"
+                onerror="this.style.background = '#2A4A40'"
+              />
+
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-earlys-green-dark via-transparent to-transparent opacity-60"
+              ></div>
+
+              <div
+                class="absolute top-4 left-4 px-3 py-1 bg-earlys-cream/90 text-earlys-green text-[10px] tracking-[0.2em] uppercase rounded-full font-medium"
+              >
+                Chef's Pick
+              </div>
+
+              <div
+                class="absolute bottom-4 right-4 w-16 h-16 rounded-full bg-earlys-cream flex items-center justify-center shadow-lg"
+              >
+                <span class="font-serif text-earlys-green text-xl">€10</span>
+              </div>
+            </div>
+
+            <div class="px-2">
+              <div
+                class="flex items-center gap-3 text-earlys-tan text-[10px] tracking-[0.3em] uppercase mb-3"
+              >
+                <span class="w-6 h-px bg-earlys-tan"></span>
+                <span>Bagels</span>
+              </div>
+              <h3
+                class="font-serif text-2xl text-earlys-light mb-2 group-hover:text-earlys-tan transition-colors"
+              >
+                Smoked Salmon Bagel
+              </h3>
+              <p class="text-earlys-cream/50 text-sm leading-relaxed">
+                Cream cheese, smoked salmon, capers, red onion, and fresh dill.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="flex flex-col items-center mt-20 reveal">
+          <p class="text-earlys-cream/50 text-sm mb-6 text-center max-w-md">
+            And so much more waiting for you to discover...
+          </p>
+          <a
+            href="#"
+            class="btn-primary border border-earlys-tan text-earlys-tan px-10 py-4 text-xs tracking-[0.3em] uppercase rounded-full"
+          >
+            View Full Menu
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY SECTION ============ -->
+    <section
+      class="relative py-24 md:py-32 px-6 overflow-hidden bg-earlys-green"
+    >
+      <!-- Decorative side text (vertical) -->
+      <div
+        class="hidden lg:block absolute right-8 top-1/2 -translate-y-1/2 rotate-90 origin-center"
+      >
+        <span class="text-earlys-cream/20 text-xs tracking-[0.5em] uppercase"
+          >@cafe.earlys</span
+        >
+      </div>
+
+      <!-- Background blur orbs -->
+      <div
+        class="absolute top-1/3 left-0 w-96 h-96 bg-earlys-tan/5 rounded-full blur-3xl pointer-events-none"
+      ></div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <!-- Section Header -->
+        <div
+          class="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-8 reveal"
+        >
+          <!-- Left - Title -->
+          <div>
+            <div
+              class="flex items-center gap-4 text-earlys-tan text-xs tracking-[0.4em] uppercase mb-6"
+            >
+              <span class="w-8 h-px bg-earlys-tan"></span>
+              <span>Moments</span>
+            </div>
+            <h2
+              class="font-serif text-4xl md:text-5xl lg:text-6xl text-earlys-light leading-tight"
+            >
+              A glimpse into<br />
+              <span class="italic text-earlys-tan">our world</span>
+            </h2>
+          </div>
+
+          <!-- Right - Description & Social -->
+          <div class="md:max-w-sm md:text-right">
+            <p class="text-earlys-cream/60 text-base leading-relaxed mb-6">
+              Step inside early's and experience the warmth, aroma, and stories
+              captured in every corner.
+            </p>
+            <a
+              href="#"
+              class="inline-flex items-center gap-3 text-earlys-tan text-xs tracking-[0.3em] uppercase group"
+            >
+              <span>Follow on Instagram</span>
+              <span
+                class="w-10 h-10 rounded-full border border-earlys-tan flex items-center justify-center transition-all group-hover:bg-earlys-tan group-hover:text-earlys-green"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                  />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Gallery Grid - Asymmetric Layout -->
+        <div
+          class="grid grid-cols-12 grid-rows-2 gap-4 md:gap-6 h-auto md:h-[700px]"
+        >
+          <!-- Image 1 - Large (left, full height) -->
+          <div
+            class="col-span-12 md:col-span-5 row-span-2 relative overflow-hidden rounded-sm group cursor-pointer reveal"
+          >
+            <img
+              src="images/gallery-1.jpg"
+              alt="Gallery 1"
+              class="w-full h-full min-h-[400px] object-cover transition-transform duration-700 group-hover:scale-110"
+              onerror="this.style.background = '#2A4A40'"
+            />
+
+            <!-- Hover overlay -->
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-earlys-green-dark/90 via-earlys-green-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            ></div>
+
+            <!-- Hover content -->
+            <div
+              class="absolute bottom-0 left-0 right-0 p-8 transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+            >
+              <p
+                class="text-earlys-tan text-[10px] tracking-[0.3em] uppercase mb-2"
+              >
+                Atmosphere
+              </p>
+              <h3 class="font-serif text-2xl text-earlys-light">
+                Cozy Mornings
+              </h3>
+            </div>
+
+            <!-- Number badge -->
+            <div
+              class="absolute top-6 left-6 w-12 h-12 rounded-full bg-earlys-cream/10 backdrop-blur-sm border border-earlys-cream/20 flex items-center justify-center text-earlys-light font-serif text-sm"
+            >
+              01
+            </div>
+          </div>
+
+          <!-- Image 2 - Top right -->
+          <div
+            class="col-span-6 md:col-span-4 row-span-1 relative overflow-hidden rounded-sm group cursor-pointer reveal"
+          >
+            <img
+              src="images/gallery-2.jpg"
+              alt="Gallery 2"
+              class="w-full h-full min-h-[200px] object-cover transition-transform duration-700 group-hover:scale-110"
+              onerror="this.style.background = '#2A4A40'"
+            />
+
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-earlys-green-dark/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            ></div>
+
+            <div
+              class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+            >
+              <p
+                class="text-earlys-tan text-[10px] tracking-[0.3em] uppercase mb-1"
+              >
+                Crafted
+              </p>
+              <h3 class="font-serif text-xl text-earlys-light">Perfect Brew</h3>
+            </div>
+
+            <div
+              class="absolute top-6 left-6 w-12 h-12 rounded-full bg-earlys-cream/10 backdrop-blur-sm border border-earlys-cream/20 flex items-center justify-center text-earlys-light font-serif text-sm"
+            >
+              02
+            </div>
+          </div>
+
+          <!-- Image 3 - Top far right (small) -->
+          <div
+            class="col-span-6 md:col-span-3 row-span-1 relative overflow-hidden rounded-sm group cursor-pointer reveal"
+          >
+            <img
+              src="images/gallery-3.jpg"
+              alt="Gallery 3"
+              class="w-full h-full min-h-[200px] object-cover transition-transform duration-700 group-hover:scale-110"
+              onerror="this.style.background = '#2A4A40'"
+            />
+
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-earlys-green-dark/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            ></div>
+
+            <div
+              class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+            >
+              <p
+                class="text-earlys-tan text-[10px] tracking-[0.3em] uppercase mb-1"
+              >
+                Fresh
+              </p>
+              <h3 class="font-serif text-xl text-earlys-light">Daily</h3>
+            </div>
+
+            <div
+              class="absolute top-6 left-6 w-12 h-12 rounded-full bg-earlys-cream/10 backdrop-blur-sm border border-earlys-cream/20 flex items-center justify-center text-earlys-light font-serif text-sm"
+            >
+              03
+            </div>
+          </div>
+
+          <!-- Image 4 - Bottom right (medium) -->
+          <div
+            class="col-span-6 md:col-span-3 row-span-1 relative overflow-hidden rounded-sm group cursor-pointer reveal"
+          >
+            <img
+              src="images/gallery-4.jpg"
+              alt="Gallery 4"
+              class="w-full h-full min-h-[200px] object-cover transition-transform duration-700 group-hover:scale-110"
+              onerror="this.style.background = '#2A4A40'"
+            />
+
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-earlys-green-dark/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            ></div>
+
+            <div
+              class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+            >
+              <p
+                class="text-earlys-tan text-[10px] tracking-[0.3em] uppercase mb-1"
+              >
+                Sweet
+              </p>
+              <h3 class="font-serif text-xl text-earlys-light">Treats</h3>
+            </div>
+
+            <div
+              class="absolute top-6 left-6 w-12 h-12 rounded-full bg-earlys-cream/10 backdrop-blur-sm border border-earlys-cream/20 flex items-center justify-center text-earlys-light font-serif text-sm"
+            >
+              04
+            </div>
+          </div>
+
+          <!-- Image 5 - Bottom center -->
+          <div
+            class="col-span-6 md:col-span-4 row-span-1 relative overflow-hidden rounded-sm group cursor-pointer reveal"
+          >
+            <img
+              src="images/gallery-5.jpg"
+              alt="Gallery 5"
+              class="w-full h-full min-h-[200px] object-cover transition-transform duration-700 group-hover:scale-110"
+              onerror="this.style.background = '#2A4A40'"
+            />
+
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-earlys-green-dark/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            ></div>
+
+            <div
+              class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+            >
+              <p
+                class="text-earlys-tan text-[10px] tracking-[0.3em] uppercase mb-1"
+              >
+                Community
+              </p>
+              <h3 class="font-serif text-xl text-earlys-light">Together</h3>
+            </div>
+
+            <div
+              class="absolute top-6 left-6 w-12 h-12 rounded-full bg-earlys-cream/10 backdrop-blur-sm border border-earlys-cream/20 flex items-center justify-center text-earlys-light font-serif text-sm"
+            >
+              05
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Marquee Strip -->
+        <div
+          class="mt-20 py-8 border-t border-b border-earlys-cream/10 overflow-hidden reveal"
+        >
+          <div class="flex items-center gap-12 marquee">
+            <!-- Repeat items for seamless loop -->
+            <span
+              class="font-serif italic text-3xl md:text-4xl text-earlys-light/40 whitespace-nowrap"
+              >Coffee</span
+            >
+            <span
+              class="w-2 h-2 bg-earlys-tan rounded-full flex-shrink-0"
+            ></span>
+            <span
+              class="font-serif italic text-3xl md:text-4xl text-earlys-tan whitespace-nowrap"
+              >Matcha</span
+            >
+            <span
+              class="w-2 h-2 bg-earlys-tan rounded-full flex-shrink-0"
+            ></span>
+            <span
+              class="font-serif italic text-3xl md:text-4xl text-earlys-light/40 whitespace-nowrap"
+              >Bagels</span
+            >
+            <span
+              class="w-2 h-2 bg-earlys-tan rounded-full flex-shrink-0"
+            ></span>
+            <span
+              class="font-serif italic text-3xl md:text-4xl text-earlys-tan whitespace-nowrap"
+              >Sandwiches</span
+            >
+            <span
+              class="w-2 h-2 bg-earlys-tan rounded-full flex-shrink-0"
+            ></span>
+            <span
+              class="font-serif italic text-3xl md:text-4xl text-earlys-light/40 whitespace-nowrap"
+              >Community</span
+            >
+            <span
+              class="w-2 h-2 bg-earlys-tan rounded-full flex-shrink-0"
+            ></span>
+            <span
+              class="font-serif italic text-3xl md:text-4xl text-earlys-tan whitespace-nowrap"
+              >Vibes</span
+            >
+            <span
+              class="w-2 h-2 bg-earlys-tan rounded-full flex-shrink-0"
+            ></span>
+
+            <!-- Duplicate -->
+            <span
+              class="font-serif italic text-3xl md:text-4xl text-earlys-light/40 whitespace-nowrap"
+              >Coffee</span
+            >
+            <span
+              class="w-2 h-2 bg-earlys-tan rounded-full flex-shrink-0"
+            ></span>
+            <span
+              class="font-serif italic text-3xl md:text-4xl text-earlys-tan whitespace-nowrap"
+              >Matcha</span
+            >
+            <span
+              class="w-2 h-2 bg-earlys-tan rounded-full flex-shrink-0"
+            ></span>
+            <span
+              class="font-serif italic text-3xl md:text-4xl text-earlys-light/40 whitespace-nowrap"
+              >Bagels</span
+            >
+            <span
+              class="w-2 h-2 bg-earlys-tan rounded-full flex-shrink-0"
+            ></span>
+            <span
+              class="font-serif italic text-3xl md:text-4xl text-earlys-tan whitespace-nowrap"
+              >Sandwiches</span
+            >
+            <span
+              class="w-2 h-2 bg-earlys-tan rounded-full flex-shrink-0"
+            ></span>
+            <span
+              class="font-serif italic text-3xl md:text-4xl text-earlys-light/40 whitespace-nowrap"
+              >Community</span
+            >
+            <span
+              class="w-2 h-2 bg-earlys-tan rounded-full flex-shrink-0"
+            ></span>
+            <span
+              class="font-serif italic text-3xl md:text-4xl text-earlys-tan whitespace-nowrap"
+              >Vibes</span
+            >
+            <span
+              class="w-2 h-2 bg-earlys-tan rounded-full flex-shrink-0"
+            ></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOCATION / VISIT US SECTION ============ -->
+    <section
+      class="relative py-24 md:py-32 px-6 overflow-hidden bg-earlys-green-dark"
+    >
+      <!-- Decorative background text -->
+      <div
+        class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden"
+      >
+        <h1
+          class="font-serif text-[180px] md:text-[260px] text-earlys-cream/[0.03] italic whitespace-nowrap"
+        >
+          visit
+        </h1>
+      </div>
+
+      <!-- Background blur orb -->
+      <div
+        class="absolute top-1/2 right-0 w-96 h-96 bg-earlys-tan/5 rounded-full blur-3xl pointer-events-none"
+      ></div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <!-- Section Header -->
+        <div class="flex flex-col items-center text-center mb-20 reveal">
+          <!-- Pin Icon -->
+          <div class="mb-6">
+            <svg
+              class="w-12 h-12 text-earlys-tan"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1"
+                d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+              />
+              <circle cx="12" cy="11" r="3" stroke-width="1" />
+            </svg>
+          </div>
+
+          <p class="text-earlys-tan text-xs tracking-[0.4em] uppercase mb-6">
+            — Find Us
+          </p>
+
+          <h2
+            class="font-serif text-4xl md:text-6xl text-earlys-light leading-tight mb-6"
+          >
+            Come say <span class="italic text-earlys-tan">hello</span>
+          </h2>
+
+          <p class="text-earlys-cream/60 text-base md:text-lg max-w-2xl">
+            Located in the heart of Darmstadt — your new favorite morning ritual
+            is just around the corner.
+          </p>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12">
+          <!-- LEFT - Info Cards -->
+          <div class="lg:col-span-5 space-y-6">
+            <!-- Address Card -->
+            <div
+              class="group p-8 border border-earlys-cream/10 hover:border-earlys-tan/40 rounded-sm bg-earlys-green/50 transition-all reveal-left"
+            >
+              <div class="flex items-start gap-5">
+                <div
+                  class="w-14 h-14 rounded-full border border-earlys-tan/40 flex items-center justify-center flex-shrink-0 group-hover:bg-earlys-tan/10 transition-all"
+                >
+                  <svg
+                    class="w-6 h-6 text-earlys-tan"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <circle cx="12" cy="11" r="3" stroke-width="1.5" />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <p
+                    class="text-earlys-tan text-[10px] tracking-[0.3em] uppercase mb-2"
+                  >
+                    Address
+                  </p>
+                  <h3
+                    class="font-serif text-2xl text-earlys-light mb-2 leading-tight"
+                  >
+                    Nieder-Ramstädter<br />Str. 5A
+                  </h3>
+                  <p class="text-earlys-cream/60 text-sm">
+                    64283 Darmstadt, Germany
+                  </p>
+                  <a
+                    href="#"
+                    class="inline-flex items-center gap-2 mt-4 text-earlys-tan text-xs tracking-[0.3em] uppercase group/link"
+                  >
+                    <span>Get Directions</span>
+                    <svg
+                      class="w-4 h-4 transition-transform group-hover/link:translate-x-1"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.5"
+                        d="M17 8l4 4m0 0l-4 4m4-4H3"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hours Card -->
+            <div
+              class="group p-8 border border-earlys-cream/10 hover:border-earlys-tan/40 rounded-sm bg-earlys-green/50 transition-all reveal-left"
+            >
+              <div class="flex items-start gap-5">
+                <div
+                  class="w-14 h-14 rounded-full border border-earlys-tan/40 flex items-center justify-center flex-shrink-0 group-hover:bg-earlys-tan/10 transition-all"
+                >
+                  <svg
+                    class="w-6 h-6 text-earlys-tan"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle cx="12" cy="12" r="10" stroke-width="1.5" />
+                    <path
+                      stroke-linecap="round"
+                      stroke-width="1.5"
+                      d="M12 6v6l4 2"
+                    />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <p
+                    class="text-earlys-tan text-[10px] tracking-[0.3em] uppercase mb-3"
+                  >
+                    Opening Hours
+                  </p>
+
+                  <div class="space-y-2.5">
+                    <div
+                      class="flex items-center justify-between pb-2 border-b border-earlys-cream/10"
+                    >
+                      <span class="text-earlys-cream/70 text-sm"
+                        >Mon — Fri</span
+                      >
+                      <span class="font-serif text-earlys-light"
+                        >08:00 — 18:00</span
+                      >
+                    </div>
+                    <div
+                      class="flex items-center justify-between pb-2 border-b border-earlys-cream/10"
+                    >
+                      <span class="text-earlys-cream/70 text-sm">Saturday</span>
+                      <span class="font-serif text-earlys-light"
+                        >09:00 — 17:00</span
+                      >
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-earlys-cream/70 text-sm">Sunday</span>
+                      <span class="font-serif text-earlys-tan italic"
+                        >09:00 — 16:00</span
+                      >
+                    </div>
+                  </div>
+
+                  <!-- Open now badge -->
+                  <div
+                    class="inline-flex items-center gap-2 mt-4 px-3 py-1.5 bg-green-500/10 border border-green-500/30 rounded-full"
+                  >
+                    <span
+                      class="w-2 h-2 bg-green-400 rounded-full animate-pulse"
+                    ></span>
+                    <span
+                      class="text-green-400 text-[10px] tracking-[0.2em] uppercase"
+                      >Open Now</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Card -->
+            <div
+              class="group p-8 border border-earlys-cream/10 hover:border-earlys-tan/40 rounded-sm bg-earlys-green/50 transition-all reveal-left"
+            >
+              <div class="flex items-start gap-5">
+                <div
+                  class="w-14 h-14 rounded-full border border-earlys-tan/40 flex items-center justify-center flex-shrink-0 group-hover:bg-earlys-tan/10 transition-all"
+                >
+                  <svg
+                    class="w-6 h-6 text-earlys-tan"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                    />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <p
+                    class="text-earlys-tan text-[10px] tracking-[0.3em] uppercase mb-3"
+                  >
+                    Get In Touch
+                  </p>
+
+                  <div class="space-y-3">
+                    <a
+                      href="mailto:hello@earlys.cafe"
+                      class="flex items-center gap-3 text-earlys-cream/70 hover:text-earlys-tan transition group/email"
+                    >
+                      <span class="text-sm">hello@earlys.cafe</span>
+                      <svg
+                        class="w-3 h-3 opacity-0 -translate-x-2 transition-all group-hover/email:opacity-100 group-hover/email:translate-x-0"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M17 8l4 4m0 0l-4 4m4-4H3"
+                        />
+                      </svg>
+                    </a>
+                    <a
+                      href="https://instagram.com/cafe.earlys"
+                      class="flex items-center gap-3 text-earlys-cream/70 hover:text-earlys-tan transition group/insta"
+                    >
+                      <span class="text-sm">@cafe.earlys</span>
+                      <svg
+                        class="w-3 h-3 opacity-0 -translate-x-2 transition-all group-hover/insta:opacity-100 group-hover/insta:translate-x-0"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M17 8l4 4m0 0l-4 4m4-4H3"
+                        />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT - Map -->
+          <div class="lg:col-span-7 reveal-right">
+            <div
+              class="relative h-[500px] lg:h-full min-h-[500px] overflow-hidden rounded-sm border border-earlys-tan/20 group"
+            >
+              <!-- Embedded Google Map -->
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2562.4847!2d8.6710!3d49.8638!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDnCsDUxJzQ5LjciTiA4wrA0MCcxNS42IkU!5e0!3m2!1sen!2sde!4v1234567890"
+                class="w-full h-full grayscale contrast-125 transition-all duration-700 group-hover:grayscale-0"
+                style="filter: invert(0.9) hue-rotate(180deg)"
+                allowfullscreen=""
+                loading="lazy"
+              >
+              </iframe>
+
+              <!-- Overlay frame -->
+              <div
+                class="absolute inset-4 border border-earlys-cream/10 pointer-events-none"
+              ></div>
+
+              <!-- Floating Info Pin -->
+              <div
+                class="absolute top-8 left-8 max-w-xs bg-earlys-green-dark/95 backdrop-blur-sm border border-earlys-tan/30 p-6 rounded-sm shadow-2xl pointer-events-none"
+              >
+                <div class="flex items-center gap-3 mb-3">
+                  <div
+                    class="w-10 h-10 rounded-full bg-earlys-cream flex items-center justify-center"
+                  >
+                    <span class="font-serif italic text-earlys-green text-sm"
+                      >e</span
+                    >
+                  </div>
+                  <div>
+                    <p
+                      class="text-earlys-light font-serif text-lg leading-none"
+                    >
+                      early's
+                    </p>
+                    <p
+                      class="text-earlys-cream/50 text-[10px] tracking-[0.2em] uppercase mt-1"
+                    >
+                      Coffee & Sandwiches
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 text-earlys-tan text-xs">
+                  <span class="text-yellow-400">★★★★★</span>
+                  <span class="text-earlys-cream/60">5.0 · Cafe</span>
+                </div>
+              </div>
+
+              <!-- Action button bottom right -->
+              <a
+                href="https://maps.google.com"
+                target="_blank"
+                class="absolute bottom-8 right-8 inline-flex items-center gap-3 bg-earlys-tan text-earlys-green px-6 py-3 text-xs tracking-[0.3em] uppercase rounded-full hover:bg-earlys-light transition-all shadow-2xl"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"
+                  />
+                </svg>
+                <span>Open in Maps</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Strip - Transport Info -->
+        <div
+          class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-earlys-tan/10 rounded-sm overflow-hidden reveal"
+        >
+          <div
+            class="bg-earlys-green-dark p-6 text-center hover:bg-earlys-green transition-colors"
+          >
+            <div
+              class="w-12 h-12 mx-auto mb-3 rounded-full border border-earlys-tan/30 flex items-center justify-center"
+            >
+              <svg
+                class="w-5 h-5 text-earlys-tan"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"
+                />
+              </svg>
+            </div>
+            <p
+              class="text-earlys-cream/40 text-[10px] tracking-[0.3em] uppercase mb-1"
+            >
+              By Car
+            </p>
+            <p class="text-earlys-light font-serif text-sm">Free Parking</p>
+          </div>
+
+          <div
+            class="bg-earlys-green-dark p-6 text-center hover:bg-earlys-green transition-colors"
+          >
+            <div
+              class="w-12 h-12 mx-auto mb-3 rounded-full border border-earlys-tan/30 flex items-center justify-center"
+            >
+              <svg
+                class="w-5 h-5 text-earlys-tan"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+            <p
+              class="text-earlys-cream/40 text-[10px] tracking-[0.3em] uppercase mb-1"
+            >
+              By Tram
+            </p>
+            <p class="text-earlys-light font-serif text-sm">3 min walk</p>
+          </div>
+
+          <div
+            class="bg-earlys-green-dark p-6 text-center hover:bg-earlys-green transition-colors"
+          >
+            <div
+              class="w-12 h-12 mx-auto mb-3 rounded-full border border-earlys-tan/30 flex items-center justify-center"
+            >
+              <svg
+                class="w-5 h-5 text-earlys-tan"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
+                />
+              </svg>
+            </div>
+            <p
+              class="text-earlys-cream/40 text-[10px] tracking-[0.3em] uppercase mb-1"
+            >
+              By Bike
+            </p>
+            <p class="text-earlys-light font-serif text-sm">Rack Available</p>
+          </div>
+
+          <div
+            class="bg-earlys-green-dark p-6 text-center hover:bg-earlys-green transition-colors"
+          >
+            <div
+              class="w-12 h-12 mx-auto mb-3 rounded-full border border-earlys-tan/30 flex items-center justify-center"
+            >
+              <svg
+                class="w-5 h-5 text-earlys-tan"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            </div>
+            <p
+              class="text-earlys-cream/40 text-[10px] tracking-[0.3em] uppercase mb-1"
+            >
+              Accessible
+            </p>
+            <p class="text-earlys-light font-serif text-sm">For Everyone</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS SECTION ============ -->
+    <section
+      class="relative py-24 md:py-32 px-6 overflow-hidden bg-earlys-green"
+    >
+      <!-- Decorative side text (vertical) -->
+      <div
+        class="hidden lg:block absolute left-8 top-1/2 -translate-y-1/2 -rotate-90 origin-center"
+      >
+        <span class="text-earlys-cream/20 text-xs tracking-[0.5em] uppercase"
+          >— Reviews</span
+        >
+      </div>
+
+      <!-- Background blur orbs -->
+      <div
+        class="absolute top-1/4 right-0 w-96 h-96 bg-earlys-tan/5 rounded-full blur-3xl pointer-events-none"
+      ></div>
+      <div
+        class="absolute bottom-1/4 left-0 w-96 h-96 bg-earlys-tan/5 rounded-full blur-3xl pointer-events-none"
+      ></div>
+
+      <!-- Giant quote mark background -->
+      <div class="absolute top-20 right-20 pointer-events-none">
+        <svg
+          class="w-64 h-64 text-earlys-tan/[0.04]"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"
+          />
+        </svg>
+      </div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <!-- Section Header -->
+        <div class="flex flex-col items-center text-center mb-20 reveal">
+          <!-- Stars -->
+          <div class="flex items-center gap-1 text-earlys-tan mb-6">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+              />
+            </svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+              />
+            </svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+              />
+            </svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+              />
+            </svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+              />
+            </svg>
+          </div>
+
+          <p class="text-earlys-tan text-xs tracking-[0.4em] uppercase mb-6">
+            — Loved by Many
+          </p>
+
+          <h2
+            class="font-serif text-4xl md:text-6xl text-earlys-light leading-tight mb-6"
+          >
+            What people are<br />
+            <span class="italic text-earlys-tan">saying</span>
+          </h2>
+
+          <p class="text-earlys-cream/60 text-base md:text-lg max-w-2xl">
+            Don't just take our word for it — hear from the wonderful people
+            who've made early's a part of their daily ritual.
+          </p>
+        </div>
+
+        <!-- Featured Big Testimonial -->
+        <div class="relative max-w-4xl mx-auto mb-20 reveal">
+          <!-- Big quote icon -->
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2">
+            <div
+              class="w-16 h-16 rounded-full bg-earlys-green-dark border border-earlys-tan/30 flex items-center justify-center"
+            >
+              <svg
+                class="w-7 h-7 text-earlys-tan"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div
+            class="border border-earlys-tan/20 bg-earlys-green-dark/50 backdrop-blur-sm p-10 md:p-16 rounded-sm text-center"
+          >
+            <!-- Stars -->
+            <div
+              class="flex items-center justify-center gap-1 text-earlys-tan mb-8"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+            </div>
+
+            <blockquote
+              class="font-serif text-2xl md:text-4xl text-earlys-light italic leading-relaxed mb-10"
+            >
+              "early's has completely changed my mornings. The matcha is unreal,
+              the bagels are perfection, and the atmosphere makes me never want
+              to leave.
+              <span class="text-earlys-tan not-italic"
+                >Hands down the best café in Darmstadt.</span
+              >"
+            </blockquote>
+
+            <!-- Author -->
+            <div class="flex items-center justify-center gap-4">
+              <div
+                class="w-14 h-14 rounded-full bg-earlys-tan/20 border-2 border-earlys-tan flex items-center justify-center"
+              >
+                <span class="font-serif text-earlys-tan text-xl">SM</span>
+              </div>
+              <div class="text-left">
+                <p class="font-serif text-earlys-light text-lg">
+                  Sophie Müller
+                </p>
+                <p
+                  class="text-earlys-cream/50 text-xs tracking-[0.2em] uppercase mt-1"
+                >
+                  Regular since day 1
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smaller Testimonials Grid -->
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-8 mb-16">
+          <!-- Card 1 -->
+          <div
+            class="testimonial-card group p-8 border border-earlys-cream/10 hover:border-earlys-tan/40 rounded-sm bg-earlys-green-dark/30 transition-all reveal"
+          >
+            <!-- Stars -->
+            <div class="flex items-center gap-1 text-earlys-tan mb-5">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+            </div>
+
+            <p
+              class="text-earlys-cream/80 text-base leading-relaxed mb-8 font-serif italic"
+            >
+              "The coffee here is genuinely top-tier. I've tried many cafés in
+              Germany, but early's nails that perfect balance of cozy vibes and
+              quality."
+            </p>
+
+            <div
+              class="flex items-center gap-3 pt-6 border-t border-earlys-cream/10"
+            >
+              <div
+                class="w-11 h-11 rounded-full bg-earlys-tan/20 border border-earlys-tan/40 flex items-center justify-center"
+              >
+                <span class="font-serif text-earlys-tan text-sm">LK</span>
+              </div>
+              <div>
+                <p class="text-earlys-light font-serif text-base">
+                  Lukas König
+                </p>
+                <p
+                  class="text-earlys-cream/50 text-[10px] tracking-[0.2em] uppercase"
+                >
+                  Coffee Enthusiast
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            class="testimonial-card group p-8 border border-earlys-cream/10 hover:border-earlys-tan/40 rounded-sm bg-earlys-green-dark/30 transition-all reveal"
+          >
+            <div class="flex items-center gap-1 text-earlys-tan mb-5">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+            </div>
+
+            <p
+              class="text-earlys-cream/80 text-base leading-relaxed mb-8 font-serif italic"
+            >
+              "The smoked salmon bagel is a dream. Fresh, generous, and
+              beautifully presented. My new go-to spot for weekend brunches!"
+            </p>
+
+            <div
+              class="flex items-center gap-3 pt-6 border-t border-earlys-cream/10"
+            >
+              <div
+                class="w-11 h-11 rounded-full bg-earlys-tan/20 border border-earlys-tan/40 flex items-center justify-center"
+              >
+                <span class="font-serif text-earlys-tan text-sm">AB</span>
+              </div>
+              <div>
+                <p class="text-earlys-light font-serif text-base">
+                  Anna Becker
+                </p>
+                <p
+                  class="text-earlys-cream/50 text-[10px] tracking-[0.2em] uppercase"
+                >
+                  Foodie & Blogger
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            class="testimonial-card group p-8 border border-earlys-cream/10 hover:border-earlys-tan/40 rounded-sm bg-earlys-green-dark/30 transition-all reveal"
+          >
+            <div class="flex items-center gap-1 text-earlys-tan mb-5">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+            </div>
+
+            <p
+              class="text-earlys-cream/80 text-base leading-relaxed mb-8 font-serif italic"
+            >
+              "Such a beautiful space with the warmest staff. I come here to
+              work most afternoons — the matcha latte keeps me going for hours."
+            </p>
+
+            <div
+              class="flex items-center gap-3 pt-6 border-t border-earlys-cream/10"
+            >
+              <div
+                class="w-11 h-11 rounded-full bg-earlys-tan/20 border border-earlys-tan/40 flex items-center justify-center"
+              >
+                <span class="font-serif text-earlys-tan text-sm">MF</span>
+              </div>
+              <div>
+                <p class="text-earlys-light font-serif text-base">
+                  Marie Fischer
+                </p>
+                <p
+                  class="text-earlys-cream/50 text-[10px] tracking-[0.2em] uppercase"
+                >
+                  Designer
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Strip -->
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 gap-px bg-earlys-tan/10 rounded-sm overflow-hidden reveal"
+        >
+          <div
+            class="bg-earlys-green p-8 text-center hover:bg-earlys-green-dark transition-colors"
+          >
+            <div class="font-serif text-4xl md:text-5xl text-earlys-tan mb-2">
+              4.9
+            </div>
+            <div
+              class="flex items-center justify-center gap-0.5 mb-2 text-earlys-tan"
+            >
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 18.896l-7.416 4.517 1.48-8.279L0 9.306l8.332-1.151z"
+                />
+              </svg>
+            </div>
+            <p
+              class="text-earlys-cream/50 text-[10px] tracking-[0.3em] uppercase"
+            >
+              Google Rating
+            </p>
+          </div>
+
+          <div
+            class="bg-earlys-green p-8 text-center hover:bg-earlys-green-dark transition-colors"
+          >
+            <div class="font-serif text-4xl md:text-5xl text-earlys-tan mb-2">
+              500+
+            </div>
+            <p
+              class="text-earlys-cream/50 text-[10px] tracking-[0.3em] uppercase mt-3"
+            >
+              Happy Reviews
+            </p>
+          </div>
+
+          <div
+            class="bg-earlys-green p-8 text-center hover:bg-earlys-green-dark transition-colors"
+          >
+            <div class="font-serif text-4xl md:text-5xl text-earlys-tan mb-2">
+              98%
+            </div>
+            <p
+              class="text-earlys-cream/50 text-[10px] tracking-[0.3em] uppercase mt-3"
+            >
+              Return Visitors
+            </p>
+          </div>
+
+          <div
+            class="bg-earlys-green p-8 text-center hover:bg-earlys-green-dark transition-colors"
+          >
+            <div class="font-serif text-4xl md:text-5xl text-earlys-tan mb-2">
+              2K+
+            </div>
+            <p
+              class="text-earlys-cream/50 text-[10px] tracking-[0.3em] uppercase mt-3"
+            >
+              Instagram Family
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER SECTION ============ -->
+    <section
+      class="relative py-24 md:py-32 px-6 overflow-hidden bg-earlys-green-dark"
+    >
+      <!-- Background blur orbs -->
+      <div
+        class="absolute top-0 left-1/4 w-96 h-96 bg-earlys-tan/10 rounded-full blur-3xl pointer-events-none"
+      ></div>
+      <div
+        class="absolute bottom-0 right-1/4 w-96 h-96 bg-earlys-tan/10 rounded-full blur-3xl pointer-events-none"
+      ></div>
+
+      <!-- Decorative corner brackets -->
+      <div
+        class="absolute top-12 left-12 w-16 h-16 border-l-2 border-t-2 border-earlys-tan/30"
+      ></div>
+      <div
+        class="absolute top-12 right-12 w-16 h-16 border-r-2 border-t-2 border-earlys-tan/30"
+      ></div>
+      <div
+        class="absolute bottom-12 left-12 w-16 h-16 border-l-2 border-b-2 border-earlys-tan/30"
+      ></div>
+      <div
+        class="absolute bottom-12 right-12 w-16 h-16 border-r-2 border-b-2 border-earlys-tan/30"
+      ></div>
+
+      <div class="max-w-4xl mx-auto relative z-10">
+        <!-- Content -->
+        <div class="flex flex-col items-center text-center reveal">
+          <!-- Envelope Icon with animation -->
+          <div class="relative mb-8">
+            <!-- Rotating border -->
+            <div
+              class="absolute inset-0 w-24 h-24 rounded-full border border-dashed border-earlys-tan/40 rotate-border"
+            ></div>
+            <!-- Pulse ring -->
+            <div
+              class="absolute inset-0 w-24 h-24 rounded-full border-2 border-earlys-tan/30 pulse-ring"
+            ></div>
+            <!-- Icon container -->
+            <div
+              class="relative w-24 h-24 rounded-full bg-earlys-green border border-earlys-tan/40 flex items-center justify-center"
+            >
+              <svg
+                class="w-10 h-10 text-earlys-tan"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Label -->
+          <div
+            class="flex items-center gap-4 text-earlys-tan text-xs tracking-[0.4em] uppercase mb-6"
+          >
+            <span class="w-8 h-px bg-earlys-tan"></span>
+            <span>Stay Connected</span>
+            <span class="w-8 h-px bg-earlys-tan"></span>
+          </div>
+
+          <!-- Heading -->
+          <h2
+            class="font-serif text-4xl md:text-5xl lg:text-6xl text-earlys-light leading-tight mb-6"
+          >
+            Join the <span class="italic text-earlys-tan">early's</span><br />
+            family
+          </h2>
+
+          <!-- Description -->
+          <p
+            class="text-earlys-cream/60 text-base md:text-lg max-w-xl mb-12 leading-relaxed"
+          >
+            Get exclusive offers, new menu launches, and special event invites
+            delivered straight to your inbox. No spam — just good coffee news.
+            ☕
+          </p>
+
+          <!-- Form -->
+          <form class="w-full max-w-xl mb-8">
+            <div
+              class="flex flex-col sm:flex-row gap-3 p-2 bg-earlys-green/50 border border-earlys-cream/10 rounded-full focus-within:border-earlys-tan/50 transition-all"
+            >
+              <div class="flex-1 flex items-center gap-3 px-5">
+                <svg
+                  class="w-4 h-4 text-earlys-cream/40 flex-shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
+                </svg>
+                <input
+                  type="email"
+                  placeholder="your@email.com"
+                  class="w-full bg-transparent text-earlys-light placeholder-earlys-cream/40 outline-none text-sm py-3"
+                />
+              </div>
+              <button
+                type="submit"
+                class="btn-primary border border-earlys-tan bg-earlys-tan text-earlys-green px-8 py-3.5 text-xs tracking-[0.3em] uppercase rounded-full whitespace-nowrap"
+              >
+                Subscribe
+              </button>
+            </div>
+          </form>
+
+          <!-- Privacy note -->
+          <p class="text-earlys-cream/40 text-xs">
+            🔒 We respect your privacy. Unsubscribe anytime.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer
+      class="relative bg-earlys-green border-t border-earlys-cream/10 overflow-hidden"
+    >
+      <!-- Background giant text -->
+      <div
+        class="absolute -bottom-20 left-1/2 -translate-x-1/2 pointer-events-none overflow-hidden w-full"
+      >
+        <h1
+          class="font-serif text-[200px] md:text-[400px] text-earlys-cream/[0.03] italic whitespace-nowrap text-center leading-none"
+        >
+          early's
+        </h1>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <!-- Main Footer Grid -->
+        <div class="grid lg:grid-cols-12 gap-12 py-20">
+          <!-- Brand Column -->
+          <div class="lg:col-span-4">
+            <!-- Logo -->
+            <div class="flex items-center gap-3 mb-6">
+              <div
+                class="w-14 h-14 rounded-full bg-earlys-cream flex items-center justify-center overflow-hidden"
+              >
+                <img
+                  src="images/logo.png"
+                  alt="early's"
+                  class="w-[80%] h-[80%] object-contain"
+                />
+              </div>
+              <div>
+                <p class="font-serif text-2xl text-earlys-light italic">
+                  early's
+                </p>
+                <p
+                  class="text-earlys-cream/50 text-[10px] tracking-[0.3em] uppercase"
+                >
+                  Coffee & Sandwiches
+                </p>
+              </div>
+            </div>
+
+            <p
+              class="text-earlys-cream/60 text-sm leading-relaxed mb-8 max-w-sm"
+            >
+              A cozy corner in Darmstadt where every cup is crafted with care,
+              and every visit feels like coming home.
+            </p>
+
+            <!-- Social Icons -->
+            <div class="flex items-center gap-3">
+              <a
+                href="https://instagram.com/cafe.earlys"
+                class="w-11 h-11 rounded-full border border-earlys-cream/20 flex items-center justify-center text-earlys-cream/60 hover:border-earlys-tan hover:text-earlys-tan hover:bg-earlys-tan/10 transition-all"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="w-11 h-11 rounded-full border border-earlys-cream/20 flex items-center justify-center text-earlys-cream/60 hover:border-earlys-tan hover:text-earlys-tan hover:bg-earlys-tan/10 transition-all"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="w-11 h-11 rounded-full border border-earlys-cream/20 flex items-center justify-center text-earlys-cream/60 hover:border-earlys-tan hover:text-earlys-tan hover:bg-earlys-tan/10 transition-all"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M19.7 3H4.3A1.3 1.3 0 003 4.3v15.4A1.3 1.3 0 004.3 21h15.4a1.3 1.3 0 001.3-1.3V4.3A1.3 1.3 0 0019.7 3zM8.339 18.338H5.667v-8.59h2.672v8.59zM7.004 8.574a1.548 1.548 0 11-.002-3.096 1.548 1.548 0 01.002 3.096zm11.335 9.764H15.67v-4.177c0-.996-.017-2.278-1.387-2.278-1.389 0-1.601 1.086-1.601 2.206v4.249h-2.667v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.779 3.203 4.092v4.711z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="w-11 h-11 rounded-full border border-earlys-cream/20 flex items-center justify-center text-earlys-cream/60 hover:border-earlys-tan hover:text-earlys-tan hover:bg-earlys-tan/10 transition-all"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="lg:col-span-2">
+            <h4
+              class="text-earlys-tan text-[10px] tracking-[0.4em] uppercase mb-6"
+            >
+              Explore
+            </h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="text-earlys-cream/60 hover:text-earlys-tan text-sm transition flex items-center gap-2 group"
+                  ><span
+                    class="w-0 h-px bg-earlys-tan transition-all group-hover:w-4"
+                  ></span
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-earlys-cream/60 hover:text-earlys-tan text-sm transition flex items-center gap-2 group"
+                  ><span
+                    class="w-0 h-px bg-earlys-tan transition-all group-hover:w-4"
+                  ></span
+                  >Menu</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-earlys-cream/60 hover:text-earlys-tan text-sm transition flex items-center gap-2 group"
+                  ><span
+                    class="w-0 h-px bg-earlys-tan transition-all group-hover:w-4"
+                  ></span
+                  >About</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-earlys-cream/60 hover:text-earlys-tan text-sm transition flex items-center gap-2 group"
+                  ><span
+                    class="w-0 h-px bg-earlys-tan transition-all group-hover:w-4"
+                  ></span
+                  >Gallery</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-earlys-cream/60 hover:text-earlys-tan text-sm transition flex items-center gap-2 group"
+                  ><span
+                    class="w-0 h-px bg-earlys-tan transition-all group-hover:w-4"
+                  ></span
+                  >Events</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-earlys-cream/60 hover:text-earlys-tan text-sm transition flex items-center gap-2 group"
+                  ><span
+                    class="w-0 h-px bg-earlys-tan transition-all group-hover:w-4"
+                  ></span
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Visit Us -->
+          <div class="lg:col-span-3">
+            <h4
+              class="text-earlys-tan text-[10px] tracking-[0.4em] uppercase mb-6"
+            >
+              Visit Us
+            </h4>
+
+            <div class="space-y-5">
+              <div>
+                <p
+                  class="text-earlys-cream/40 text-[10px] tracking-[0.3em] uppercase mb-1"
+                >
+                  Address
+                </p>
+                <p class="text-earlys-light font-serif text-base leading-snug">
+                  Nieder-Ramstädter Str. 5A<br />
+                  64283 Darmstadt
+                </p>
+              </div>
+
+              <div>
+                <p
+                  class="text-earlys-cream/40 text-[10px] tracking-[0.3em] uppercase mb-1"
+                >
+                  Email
+                </p>
+                <a
+                  href="mailto:hello@earlys.cafe"
+                  class="text-earlys-light hover:text-earlys-tan font-serif text-base transition"
+                >
+                  hello@earlys.cafe
+                </a>
+              </div>
+
+              <div>
+                <p
+                  class="text-earlys-cream/40 text-[10px] tracking-[0.3em] uppercase mb-1"
+                >
+                  Instagram
+                </p>
+                <a
+                  href="https://instagram.com/cafe.earlys"
+                  class="text-earlys-light hover:text-earlys-tan font-serif text-base transition"
+                >
+                  @cafe.earlys
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Opening Hours -->
+          <div class="lg:col-span-3">
+            <h4
+              class="text-earlys-tan text-[10px] tracking-[0.4em] uppercase mb-6"
+            >
+              Hours
+            </h4>
+
+            <div class="space-y-2.5">
+              <div
+                class="flex items-center justify-between pb-2 border-b border-earlys-cream/10"
+              >
+                <span class="text-earlys-cream/60 text-sm">Mon — Fri</span>
+                <span class="font-serif text-earlys-light text-sm"
+                  >08:00 — 18:00</span
+                >
+              </div>
+              <div
+                class="flex items-center justify-between pb-2 border-b border-earlys-cream/10"
+              >
+                <span class="text-earlys-cream/60 text-sm">Saturday</span>
+                <span class="font-serif text-earlys-light text-sm"
+                  >09:00 — 17:00</span
+                >
+              </div>
+              <div
+                class="flex items-center justify-between pb-2 border-b border-earlys-cream/10"
+              >
+                <span class="text-earlys-cream/60 text-sm">Sunday</span>
+                <span class="font-serif text-earlys-tan italic text-sm"
+                  >09:00 — 16:00</span
+                >
+              </div>
+            </div>
+
+            <!-- Open now badge -->
+            <div
+              class="inline-flex items-center gap-2 mt-5 px-3 py-1.5 bg-green-500/10 border border-green-500/30 rounded-full"
+            >
+              <span
+                class="w-2 h-2 bg-green-400 rounded-full animate-pulse"
+              ></span>
+              <span
+                class="text-green-400 text-[10px] tracking-[0.2em] uppercase"
+                >Open Now</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div
+          class="border-t border-earlys-cream/10 py-8 flex flex-col md:flex-row items-center justify-between gap-6"
+        >
+          <!-- Copyright -->
+          <div class="flex items-center gap-6 text-earlys-cream/50 text-xs">
+            <p>© 2025 early's. All rights reserved.</p>
+            <span class="hidden md:inline">·</span>
+            <p class="hidden md:block">Crafted with ☕ in Darmstadt</p>
+          </div>
+
+          <!-- Legal Links -->
+          <div
+            class="flex items-center gap-6 text-earlys-cream/50 text-xs tracking-wider"
+          >
+            <a href="#" class="hover:text-earlys-tan transition">Imprint</a>
+            <span>·</span>
+            <a href="#" class="hover:text-earlys-tan transition">Privacy</a>
+            <span>·</span>
+            <a href="#" class="hover:text-earlys-tan transition">Terms</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll to top button -->
+      <button
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        class="absolute bottom-8 right-8 w-12 h-12 rounded-full bg-earlys-tan text-earlys-green flex items-center justify-center hover:bg-earlys-light transition-all shadow-2xl z-20 group"
+      >
+        <svg
+          class="w-5 h-5 transition-transform group-hover:-translate-y-1"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M5 10l7-7m0 0l7 7m-7-7v18"
+          />
+        </svg>
+      </button>
+    </footer>
+
+    <script>
+      // Scroll reveal animation
+      const revealElements = document.querySelectorAll(
+        ".reveal, .reveal-left, .reveal-right",
+      );
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+
+      // Menu tabs
+      const menuTabs = document.querySelectorAll(".menu-tab");
+      menuTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          menuTabs.forEach((t) => {
+            t.classList.remove(
+              "active",
+              "border-earlys-tan",
+              "text-earlys-tan",
+            );
+            t.classList.add("border-earlys-cream/20", "text-earlys-cream/60");
+          });
+          tab.classList.add("active", "border-earlys-tan", "text-earlys-tan");
+          tab.classList.remove(
+            "border-earlys-cream/20",
+            "text-earlys-cream/60",
+          );
+        });
+      });
+    </script>
+  </body>
+</html>
